@@ -1,33 +1,206 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 	<head>
 		<meta charset="UTF-8" />
 		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>CLIMapp</title>
-		<link rel="stylesheet" href="style.css" />
+		<script src="https://cdn.tailwindcss.com"></script>
+	<!-- 	<link rel="stylesheet" href="style.css" /> -->
 		<script src="app.js" defer></script>
 	</head>
-	<body>
-		<header>
-			<h1 class="titulo">
-			<img class="icono-clima" alt="ClimApp"/>
+	<body class="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 min-h-screen font-inter text-white">
+		<div class="container mx-auto px-4 py-8 max-w-6xl">
+			<header class="text-center mb-8">
+				<h1 class="text-4xl font-bold mb-4 flex items-center justify-center gap-2">
+					<svg class="w-10 h-10" fill="currentColor" viewBox="0 0 20 20">
+						<path d="M5.5 17a4.5 4.5 0 01-1.44-8.765 4.5 4.5 0 018.302-3.046 3.5 3.5 0 014.504 4.272A4 4 0 0115 17H5.5z"/>
+					</svg>
+					CLIMapp
+				</h1>
+				<div class="relative max-w-md mx-auto">
+					<input id="obtener-ciudad" type="text" placeholder="Buscar ciudad..." class="w-full px-4 py-3 rounded-lg bg-white/10 backdrop-blur-md border border-white/20 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/50 transition-all duration-300"/>
+					<button id="btn-geolocalizacion" class="absolute right-2 top-1/2 transform -translate-y-1/2 p-2 rounded-md bg-white/20 hover:bg-white/30 transition-colors">
+						<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+							<path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+						</svg>
+					</button>
+				</div>
+			</header>
 
-			
-		</h1>
-			<input id="obtener-ciudad" type="text" placeholder="Busca alguna ciudad"/>
-		</header>
-		<main>
-			<div class="info-container">
-				<h3 class="nombreCiudad"></h3>
-				<p class="date-info">
-					<span class="day"></span>
-					<span class="fecha"></span>
-				</p>
-				<h2 class="grados"></h2>
-				<h3 class="condiciones-climaticas" lang="es" ></h3>
-				<h3 class="humedad"></h3>
+			<main class="space-y-8">
+				<!-- Clima Actual -->
+				<section id="clima-actual" class="bg-white/10 backdrop-blur-md rounded-2xl p-6 shadow-xl">
+					<div class="text-center mb-6">
+						<h2 class="text-2xl font-semibold mb-2" id="nombre-ciudad">Cargando...</h2>
+						<p class="text-white/70" id="fecha-actual"></p>
+					</div>
+					<div class="flex flex-col md:flex-row items-center justify-between">
+						<div class="text-center md:text-left mb-4 md:mb-0">
+							<div class="flex items-center justify-center md:justify-start gap-4 mb-4">
+								<div id="icono-clima" class="text-6xl"></div>
+								<div>
+									<h3 class="text-5xl font-bold" id="temperatura">--°C</h3>
+									<p class="text-white/70" id="sensacion-termica">Sensación térmica: --°C</p>
+								</div>
+							</div>
+							<p class="text-xl capitalize" id="condiciones">Cargando...</p>
+							<div class="flex gap-4 mt-2 text-sm">
+								<span id="temp-max">Máx: --°C</span>
+								<span id="temp-min">Mín: --°C</span>
+							</div>
+						</div>
+						<div class="grid grid-cols-2 gap-4 text-center">
+							<div class="bg-white/10 rounded-lg p-3">
+								<p class="text-sm text-white/70">Humedad</p>
+								<p class="text-lg font-semibold" id="humedad">--%</p>
+							</div>
+							<div class="bg-white/10 rounded-lg p-3">
+								<p class="text-sm text-white/70">Viento</p>
+								<p class="text-lg font-semibold" id="viento">-- km/h</p>
+							</div>
+							<div class="bg-white/10 rounded-lg p-3">
+								<p class="text-sm text-white/70">Presión</p>
+								<p class="text-lg font-semibold" id="presion">-- hPa</p>
+							</div>
+							<div class="bg-white/10 rounded-lg p-3">
+								<p class="text-sm text-white/70">Visibilidad</p>
+								<p class="text-lg font-semibold" id="visibilidad">-- km</p>
+							</div>
+						</div>
+					</div>
+					<div class="flex justify-center gap-6 mt-6 text-sm">
+						<div class="flex items-center gap-2">
+							<svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+								<path fill-rule="evenodd" d="M10 2L13.09 8.26L20 9L15 14.74L16.18 21.02L10 17.77L3.82 21.02L5 14.74L0 9L6.91 8.26L10 2Z" clip-rule="evenodd"/>
+							</svg>
+							<span id="uv-index">UV: --</span>
+						</div>
+						<div class="flex items-center gap-2">
+							<svg class="w-5 h-5 text-orange-400" fill="currentColor" viewBox="0 0 20 20">
+								<path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.55a2.5 2.5 0 005 0V4.11a1.5 1.5 0 00-2.7-.269z"/>
+								<path d="M10.3 2.841A1.5 1.5 0 008 4.11V15.55a2.5 2.5 0 005 0V4.11a1.5 1.5 0 00-2.7-.269z"/>
+							</svg>
+							<span id="amanecer">Amanecer: --:--</span>
+						</div>
+						<div class="flex items-center gap-2">
+							<svg class="w-5 h-5 text-purple-400" fill="currentColor" viewBox="0 0 20 20">
+								<path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+							</svg>
+							<span id="anochecer">Anochecer: --:--</span>
+						</div>
+					</div>
+				</section>
+
+				<!-- Pronóstico por Horas -->
+				<section class="bg-white/10 backdrop-blur-md rounded-2xl p-6 shadow-xl">
+					<h3 class="text-xl font-semibold mb-4">Pronóstico por Horas</h3>
+					<div id="pronostico-horas" class="flex gap-4 overflow-x-auto pb-2 scrollbar-thin scrollbar-thumb-white/30 scrollbar-track-transparent">
+						<!-- Horas se agregarán dinámicamente -->
+					</div>
+				</section>
+
+				<!-- Pronóstico Diario -->
+				<section class="bg-white/10 backdrop-blur-md rounded-2xl p-6 shadow-xl">
+					<h3 class="text-xl font-semibold mb-4">Pronóstico 7 Días</h3>
+					<div id="pronostico-diario" class="grid grid-cols-1 md:grid-cols-7 gap-4">
+						<!-- Días se agregarán dinámicamente -->
+					</div>
+				</section>
+
+				<!-- Información Detallada -->
+				<section class="bg-white/10 backdrop-blur-md rounded-2xl p-6 shadow-xl">
+					<h3 class="text-xl font-semibold mb-6">Información Detallada</h3>
+					<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+						<!-- Precipitación -->
+						<div class="bg-white/10 rounded-lg p-4">
+							<div class="flex items-center gap-3 mb-3">
+								<svg class="w-6 h-6 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+									<path d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z"/>
+								</svg>
+								<h4 class="font-semibold">Precipitación</h4>
+							</div>
+							<p class="text-2xl font-bold" id="precipitacion">-- mm</p>
+							<p class="text-sm text-white/70" id="prob-lluvia">Probabilidad: --%</p>
+						</div>
+
+						<!-- Viento -->
+						<div class="bg-white/10 rounded-lg p-4">
+							<div class="flex items-center gap-3 mb-3">
+								<svg class="w-6 h-6 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+									<path d="M5.5 17a4.5 4.5 0 01-1.44-8.765 4.5 4.5 0 018.302-3.046 3.5 3.5 0 014.504 4.272A4 4 0 0115 17H5.5z"/>
+								</svg>
+								<h4 class="font-semibold">Viento</h4>
+							</div>
+							<p class="text-2xl font-bold" id="velocidad-viento">-- km/h</p>
+							<p class="text-sm text-white/70" id="direccion-viento">Dirección: --°</p>
+						</div>
+
+						<!-- Atmósfera -->
+						<div class="bg-white/10 rounded-lg p-4">
+							<div class="flex items-center gap-3 mb-3">
+								<svg class="w-6 h-6 text-purple-400" fill="currentColor" viewBox="0 0 20 20">
+									<path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+								</svg>
+								<h4 class="font-semibold">Atmósfera</h4>
+							</div>
+							<p class="text-2xl font-bold" id="presion-atm">-- hPa</p>
+							<p class="text-sm text-white/70" id="nivel-mar">Nivel del mar: -- hPa</p>
+						</div>
+
+						<!-- UV -->
+						<div class="bg-white/10 rounded-lg p-4">
+							<div class="flex items-center gap-3 mb-3">
+								<svg class="w-6 h-6 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+									<path fill-rule="evenodd" d="M10 2L13.09 8.26L20 9L15 14.74L16.18 21.02L10 17.77L3.82 21.02L5 14.74L0 9L6.91 8.26L10 2Z" clip-rule="evenodd"/>
+								</svg>
+								<h4 class="font-semibold">Índice UV</h4>
+							</div>
+							<p class="text-2xl font-bold" id="indice-uv">--</p>
+							<p class="text-sm text-white/70" id="riesgo-uv">Riesgo: --</p>
+						</div>
+
+						<!-- Visibilidad -->
+						<div class="bg-white/10 rounded-lg p-4">
+							<div class="flex items-center gap-3 mb-3">
+								<svg class="w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+									<path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
+									<path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/>
+								</svg>
+								<h4 class="font-semibold">Visibilidad</h4>
+							</div>
+							<p class="text-2xl font-bold" id="visibilidad-det">-- km</p>
+							<p class="text-sm text-white/70" id="estado-vis">Estado: --</p>
+						</div>
+
+						<!-- Luna -->
+						<div class="bg-white/10 rounded-lg p-4">
+							<div class="flex items-center gap-3 mb-3">
+								<svg class="w-6 h-6 text-blue-300" fill="currentColor" viewBox="0 0 20 20">
+									<path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+								</svg>
+								<h4 class="font-semibold">Luna</h4>
+							</div>
+							<p class="text-2xl font-bold" id="fase-luna">--</p>
+							<p class="text-sm text-white/70" id="iluminacion-luna">Iluminación: --%</p>
+						</div>
+					</div>
+				</section>
+			</main>
+		</div>
+
+		<!-- Loading Overlay -->
+		<div id="loading-overlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 hidden">
+			<div class="bg-white/10 backdrop-blur-md rounded-2xl p-8 text-center">
+				<div class="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto mb-4"></div>
+				<p class="text-lg">Cargando datos del clima...</p>
 			</div>
-		</main>
+		</div>
+
+		<!-- Error Message -->
+		<div id="error-message" class="fixed bottom-4 right-4 bg-red-500/90 backdrop-blur-md rounded-lg p-4 max-w-sm hidden">
+			<p class="text-white font-semibold">Error al obtener datos</p>
+			<p class="text-white/80 text-sm mt-1" id="error-text"></p>
+		</div>
 	</body>
 </html>

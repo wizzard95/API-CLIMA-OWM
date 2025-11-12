@@ -1,70 +1,90 @@
-/* @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap');
-body{
-    font-family: 'Montserrat', sans-serif;
-}
-*/
-
-/* @import url("https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500&display=swap"); */
-
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 * {
 	padding: 0;
 	margin: 0;
 	box-sizing: border-box;
 }
+
 body {
-	font-family: 'Montserrat', sans-serif;
-    background-color: rgb(10, 64, 107);
-}
-header {
-	display: flex;
-	flex-direction: column;
-}
-header .titulo {
-	margin-top: 40px;
-	text-align: center;
-	text-shadow: 0 0 50px black;
+	font-family: 'Inter', sans-serif;
 }
 
-header #obtener-ciudad{
-	width: 200px;
-	position: relative;
-	margin: auto;
-	margin-top: 50px;
-	height: 50px;
-	border: none;
-	border-radius: 10px;
-	padding: 0 10px;
-	outline: none;
-	box-shadow: 0 8px 32px 0 rgba(31, 31, 31, 0.37);
+/* Scrollbars personalizados */
+.scrollbar-thin::-webkit-scrollbar {
+	width: 6px;
 }
-main .info-container {
-	background: rgba(255, 255, 255, 0.2);
-	box-shadow: 0 8px 32px 0 rgba(31, 31, 31, 0.37);
-	backdrop-filter: blur(7px);
-	-webkit-backdrop-filter: blur(7px);
-	border-radius: 20px;
-	max-width: 300px;
-	min-height: 380px;
-	position: relative;
-	margin: auto;
-	margin-top: 30px;
-	padding: 20px;
-	text-align: center;
+
+.scrollbar-thin::-webkit-scrollbar-track {
+	background: rgba(255, 255, 255, 0.1);
+	border-radius: 3px;
 }
-#obtener-ciudad{
-	text-align: center;
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+	background: rgba(255, 255, 255, 0.3);
+	border-radius: 3px;
 }
-.city-name {
-	font-size: 23px;
-	margin: 20px 0;
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+	background: rgba(255, 255, 255, 0.5);
 }
-.grados{
-	font-size: 80px;
-	margin-top: 20px;
-	margin-bottom: 40px;
+
+/* Animaciones */
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
 }
-.condiciones-climaticas{
-	margin-bottom: 20px;
+
+.fade-in {
+	animation: fadeIn 0.5s ease-out;
+}
+
+/* Hover effects */
+.hover-lift:hover {
+	transform: translateY(-2px);
+	transition: transform 0.2s ease;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+	.container {
+		padding: 1rem;
+	}
+
+	.text-4xl {
+		font-size: 2rem;
+	}
+
+	.text-5xl {
+		font-size: 3rem;
+	}
+
+	.grid-cols-7 {
+		grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+		gap: 0.5rem;
+	}
+}
+
+@media (max-width: 480px) {
+	.text-4xl {
+		font-size: 1.75rem;
+	}
+
+	.text-5xl {
+		font-size: 2.5rem;
+	}
+
+	.p-6 {
+		padding: 1rem;
+	}
+
+	.space-y-8 > * + * {
+		margin-top: 1.5rem;
+	}
 }
